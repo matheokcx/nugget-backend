@@ -1,0 +1,18 @@
+info:
+  name: resend-verification
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{base-url}}/auth/email/verification"
+  headers:
+    - name: Cookie
+      value: "{{session-cookie}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

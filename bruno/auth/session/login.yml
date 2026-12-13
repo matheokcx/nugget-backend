@@ -1,0 +1,32 @@
+info:
+  name: login
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base-url}}/auth/login"
+  body:
+    type: json
+    data: |
+      {
+        "email": "{{email}}",
+        "password": "{{password}}"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const setCookie = res.getHeader("set-cookie") || [];
+        const session = [].concat(setCookie).find((c) => /^(__Host-)?sid=/.test(c));
+        if (session) {
+          bru.setEnvVar("session-cookie", session.split(";")[0]);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

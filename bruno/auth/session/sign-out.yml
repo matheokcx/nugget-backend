@@ -1,0 +1,27 @@
+info:
+  name: sign-out
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{base-url}}/auth/sign-out"
+  headers:
+    - name: Cookie
+      value: "{{session-cookie}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        // Le serveur efface le cookie : profile doit ensuite répondre 401
+        if (res.getStatus() === 204) {
+          bru.setEnvVar("session-cookie", "");
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

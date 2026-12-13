@@ -1,0 +1,7 @@
+info:
+  name: token (bearer)
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

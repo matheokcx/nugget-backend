@@ -1,0 +1,31 @@
+info:
+  name: verify-email
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base-url}}/auth/email/verify"
+  body:
+    type: json
+    data: |
+      {
+        "token": "{{verification-token}}"
+      }
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        if (!bru.getEnvVar("verification-token")) {
+          throw new Error(
+            "Copie le paramètre token du lien reçu par mail dans la variable verification-token",
+          );
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
