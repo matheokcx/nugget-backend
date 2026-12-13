@@ -16,6 +16,8 @@ import {
   normalizeIp,
 } from '@nestjs/throttler';
 import { AuthenticationModule } from '@nestjs/authentication';
+import { SavedContentsModule } from './content/saved-contents/saved-contents.module';
+import { SummariesModule } from './content/summaries/summaries.module';
 
 function accountEmail(req: { body?: { email?: string } }): string {
   const email: string | undefined = req.body?.email;
@@ -97,6 +99,8 @@ function accountEmail(req: { body?: { email?: string } }): string {
     ]),
     UserModule,
     AuthModule,
+    SavedContentsModule,
+    SummariesModule,
   ],
   controllers: [AppController],
   providers: [

@@ -3,10 +3,12 @@ import {
   Column,
   CreateDateColumn,
   Entity,
+  OneToMany,
   PrimaryGeneratedColumn,
   UpdateDateColumn,
 } from 'typeorm';
 import { UserRoleEnum } from '../enums/user-role.enum';
+import { SavedContent } from '../../content/saved-contents/entities/saved-content.entity';
 
 @Entity('users')
 export class User {
@@ -48,6 +50,12 @@ export class User {
     default: UserRoleEnum.USER,
   })
   role: UserRoleEnum;
+
+  @OneToMany(
+    () => SavedContent,
+    (savedContent: SavedContent) => savedContent.user,
+  )
+  savedContents: SavedContent[];
 
   @CreateDateColumn({
     name: 'created_at',

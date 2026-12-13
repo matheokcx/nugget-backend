@@ -7,22 +7,15 @@ variables:
     value: matheo.deleplanque@gmail.com
   - secret: true
     name: password
-    description: ""
   - secret: true
     name: new-password
-    description: ""
   - secret: true
     name: session-cookie
-    description: ""
   - secret: true
     name: access-token
-    description: ""
   - secret: true
     name: refresh-token
-    description: ""
   - secret: true
     name: verification-token
-    description: ""
   - secret: true
     name: reset-token
-    description: ""
